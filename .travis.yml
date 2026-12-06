@@ -1,0 +1,17 @@
+dist: jammy
+language: minimal
+services:
+  - docker
+
+env:
+  - DOCKER_BUILDKIT=1 COMPOSE_PROJECT_NAME=backend
+
+script:
+  - docker compose config -q
+  - docker compose build backend
+  - docker compose run --rm --no-deps -T backend node --check src/index.js
+  - docker compose up -d
+  - for i in $(seq 10); do sleep 3; curl -fs localhost:8080/productos && break; done
+
+after_failure:
+  - docker compose logs --tail=100

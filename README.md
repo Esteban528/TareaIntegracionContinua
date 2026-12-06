@@ -88,3 +88,7 @@ Variables opcionales:
 | `JENKINS_ADMIN_ID` | `admin` |
 | `JENKINS_ADMIN_PASSWORD` | `admin` |
 | `REPO_URL` | `https://github.com/Esteban528/TareaIntegracionContinua.git` |
+
+## Travis CI
+
+El pipeline está definido en `.travis.yml` y ejecuta los mismos pasos que Jenkins: validación del compose, build, verificación de sintaxis, despliegue y smoke test contra nginx.
