@@ -5,8 +5,8 @@ jenkins:
     local:
       allowsSignup: false
       users:
-        - id: "${JENKINS_ADMIN_ID}"
-          password: "${JENKINS_ADMIN_PASSWORD}"
+        - id: "${ADMIN_ID}"
+          password: "${ADMIN_PASSWORD}"
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
@@ -23,7 +23,7 @@ jobs:
             scm {
               git {
                 remote {
-                  url('${REPO_URL}')
+                  url('${REPO}')
                 }
                 branch('*/main')
               }
